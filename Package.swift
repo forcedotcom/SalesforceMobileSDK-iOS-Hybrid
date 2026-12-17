@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/CocoaLumberjack/CocoaLumberjack.git", exact: "3.9.1"),
-        .package(url: "https://github.com/forcedotcom/SalesforceMobileSDK-iOS-SPM.git", exact: "14.0.0")
+        .package(url: "https://github.com/forcedotcom/SalesforceMobileSDK-iOS-SPM.git", exact: "14.0.1")
     ],
     targets: [
         .target(
