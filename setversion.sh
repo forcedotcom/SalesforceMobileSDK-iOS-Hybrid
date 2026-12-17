@@ -46,6 +46,13 @@ update_test_cordova_plugin_js ()
     gsed -i "s/\"com.salesforce\":.*\"[^\"]*\"/\"com.salesforce\": \"${version}\"/g" ${file}
 }
 
+update_package_swift ()
+{
+    local file=$1
+    local version=$2
+    gsed -i "s/\(SalesforceMobileSDK-iOS-SPM\.git\".*exact:[[:space:]]*\)\"[^\"]*\"/\1\"${version}\"/" ${file}
+}
+
 parse_opts "$@"
 
 echo -e "${YELLOW}*** SETTING VERSION TO ${OPT_VERSION} ***${NC}"
@@ -57,3 +64,5 @@ update_podspec "./SalesforceHybridSDK.podspec" "${OPT_VERSION}"
 echo "*** Updating cordova_plugins.js for tests ***"
 update_test_cordova_plugin_js "./libs/SalesforceHybridSDK/SalesforceHybridSDKTestApp/cordova_plugins.js" "${OPT_VERSION}"
 
+echo "*** Updating Package.swift ***"
+update_package_swift "./Package.swift" "${OPT_VERSION}"
